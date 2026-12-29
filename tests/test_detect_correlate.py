@@ -1,7 +1,7 @@
 import pandas as pd
 
 from correlate.correlate import build_incidents, score
-from correlate.detect import failed_login_rules, process_rules
+from correlate.detect import failed_login_rules, process_rules, run_rules
 
 
 def _events(rows):
@@ -77,3 +77,15 @@ def test_more_stages_and_sources_score_higher():
         {"start": "2026-03-03T10:05Z", "users": [], "hosts": ["H"], "severity": 1, "tactic": "B"},
     ])
     assert score(two) > score(one)
+
+
+def test_a_quiet_day_with_no_alerts_does_not_crash():
+    quiet = _events([
+        {"ts": "2026-03-03T09:00:00Z", "action": "logon_success", "user": "bob", "src_host": "WS-2", "dst_host": "WS-2"},
+    ])
+    quiet["dst_external"] = False
+    quiet["bytes_out"] = None
+    alerts = run_rules(quiet, baseline={("bob", "WS-2")})
+    assert len(alerts) == 0
+    assert list(alerts.columns)[0] == "alert_id"
+    assert build_incidents(alerts, hub_hosts=set()) == []
