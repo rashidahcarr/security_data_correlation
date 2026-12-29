@@ -1,0 +1,15 @@
+alert_id,rule,severity,tactic,technique,start,end,users,hosts,sources,description
+A001,brute_force,3,Credential Access,T1110.001,2026-03-03 03:10:00+00:00,2026-03-03 03:17:52+00:00,['administrator'],['198.51.100.23'],['auth'],60 failed logons for administrator from 198.51.100.23 (external address)
+A002,brute_force,2,Credential Access,T1110.001,2026-03-03 09:05:00+00:00,2026-03-03 09:06:15+00:00,['max.cruz'],['WS-013'],['auth'],6 failed logons for max.cruz from WS-013
+A003,success_after_failures,3,Initial Access,T1078,2026-03-03 09:07:00+00:00,2026-03-03 09:07:00+00:00,['max.cruz'],['WS-013'],['auth'],max.cruz logged on from WS-013 right after a burst of failed logons there
+A004,encoded_powershell,3,Execution,T1059.001,2026-03-03 10:30:40+00:00,2026-03-03 10:30:40+00:00,['ben.bose'],['APP-01'],['endpoint'],Encoded PowerShell command run by ben.bose on APP-01
+A005,large_external_upload,3,Exfiltration,T1048,2026-03-03 11:15:00+00:00,2026-03-03 11:15:00+00:00,[],['WS-021'],['network'],0.8 GB sent from WS-021 to external address 192.0.2.80
+A006,password_spray,3,Credential Access,T1110.003,2026-03-03 14:02:00+00:00,2026-03-03 14:09:36+00:00,[],['WS-018'],['auth'],25 failed logons against 25 accounts from WS-018
+A007,success_after_failures,3,Initial Access,T1078,2026-03-03 14:11:00+00:00,2026-03-03 14:11:00+00:00,['gus.gray'],['WS-018'],['auth'],gus.gray logged on from WS-018 right after a burst of failed logons there
+A008,new_host_access,2,Lateral Movement,T1021,2026-03-03 14:11:00+00:00,2026-03-03 14:11:00+00:00,['gus.gray'],"['DC-01', 'WS-018']",['auth'],gus.gray logged on to DC-01 from WS-018 for the first time
+A009,new_host_access,2,Lateral Movement,T1021,2026-03-03 14:27:00+00:00,2026-03-03 14:27:00+00:00,['gus.gray'],"['APP-01', 'WS-018']",['auth'],gus.gray logged on to APP-01 from WS-018 for the first time
+A010,new_host_access,2,Lateral Movement,T1021,2026-03-03 14:34:00+00:00,2026-03-03 14:34:00+00:00,['gus.gray'],"['DB-01', 'WS-018']",['auth'],gus.gray logged on to DB-01 from WS-018 for the first time
+A011,account_discovery,1,Discovery,T1087,2026-03-03 14:45:00+00:00,2026-03-03 14:45:00+00:00,['gus.gray'],['DB-01'],['endpoint'],Account discovery command by gus.gray on DB-01: whoami /all
+A012,account_discovery,1,Discovery,T1087,2026-03-03 14:46:00+00:00,2026-03-03 14:46:00+00:00,['gus.gray'],['DB-01'],['endpoint'],"Account discovery command by gus.gray on DB-01: net group ""Domain Admins"" /domain"
+A013,encoded_powershell,3,Execution,T1059.001,2026-03-03 14:48:00+00:00,2026-03-03 14:48:00+00:00,['gus.gray'],['DB-01'],['endpoint'],Encoded PowerShell command run by gus.gray on DB-01
+A014,large_external_upload,3,Exfiltration,T1048,2026-03-03 15:10:00+00:00,2026-03-03 15:10:00+00:00,[],['DB-01'],['network'],2.1 GB sent from DB-01 to external address 203.0.113.50

@@ -1,0 +1,290 @@
+[
+  {
+    "score": 105.0,
+    "priority": "critical",
+    "start": "2026-03-03 14:02:00+00:00",
+    "end": "2026-03-03 15:10:00+00:00",
+    "alert_count": 9,
+    "alert_ids": [
+      "A006",
+      "A007",
+      "A008",
+      "A009",
+      "A010",
+      "A011",
+      "A012",
+      "A013",
+      "A014"
+    ],
+    "rules": [
+      "account_discovery",
+      "encoded_powershell",
+      "large_external_upload",
+      "new_host_access",
+      "password_spray",
+      "success_after_failures"
+    ],
+    "tactics": [
+      "Credential Access",
+      "Initial Access",
+      "Lateral Movement",
+      "Discovery",
+      "Execution",
+      "Exfiltration"
+    ],
+    "techniques": [
+      "T1021",
+      "T1048",
+      "T1059.001",
+      "T1078",
+      "T1087",
+      "T1110.003"
+    ],
+    "users": [
+      "gus.gray"
+    ],
+    "hosts": [
+      "APP-01",
+      "DB-01",
+      "DC-01",
+      "WS-018"
+    ],
+    "sources": [
+      "auth",
+      "endpoint",
+      "network"
+    ],
+    "timeline": [
+      {
+        "time": "14:02:00",
+        "alert_id": "A006",
+        "rule": "password_spray",
+        "severity": 3,
+        "description": "25 failed logons against 25 accounts from WS-018"
+      },
+      {
+        "time": "14:11:00",
+        "alert_id": "A007",
+        "rule": "success_after_failures",
+        "severity": 3,
+        "description": "gus.gray logged on from WS-018 right after a burst of failed logons there"
+      },
+      {
+        "time": "14:11:00",
+        "alert_id": "A008",
+        "rule": "new_host_access",
+        "severity": 2,
+        "description": "gus.gray logged on to DC-01 from WS-018 for the first time"
+      },
+      {
+        "time": "14:27:00",
+        "alert_id": "A009",
+        "rule": "new_host_access",
+        "severity": 2,
+        "description": "gus.gray logged on to APP-01 from WS-018 for the first time"
+      },
+      {
+        "time": "14:34:00",
+        "alert_id": "A010",
+        "rule": "new_host_access",
+        "severity": 2,
+        "description": "gus.gray logged on to DB-01 from WS-018 for the first time"
+      },
+      {
+        "time": "14:45:00",
+        "alert_id": "A011",
+        "rule": "account_discovery",
+        "severity": 1,
+        "description": "Account discovery command by gus.gray on DB-01: whoami /all"
+      },
+      {
+        "time": "14:46:00",
+        "alert_id": "A012",
+        "rule": "account_discovery",
+        "severity": 1,
+        "description": "Account discovery command by gus.gray on DB-01: net group \"Domain Admins\" /domain"
+      },
+      {
+        "time": "14:48:00",
+        "alert_id": "A013",
+        "rule": "encoded_powershell",
+        "severity": 3,
+        "description": "Encoded PowerShell command run by gus.gray on DB-01"
+      },
+      {
+        "time": "15:10:00",
+        "alert_id": "A014",
+        "rule": "large_external_upload",
+        "severity": 3,
+        "description": "2.1 GB sent from DB-01 to external address 203.0.113.50"
+      }
+    ],
+    "incident_id": "INC-001",
+    "rank": 1
+  },
+  {
+    "score": 7.5,
+    "priority": "medium",
+    "start": "2026-03-03 09:05:00+00:00",
+    "end": "2026-03-03 09:07:00+00:00",
+    "alert_count": 2,
+    "alert_ids": [
+      "A002",
+      "A003"
+    ],
+    "rules": [
+      "brute_force",
+      "success_after_failures"
+    ],
+    "tactics": [
+      "Credential Access",
+      "Initial Access"
+    ],
+    "techniques": [
+      "T1078",
+      "T1110.001"
+    ],
+    "users": [
+      "max.cruz"
+    ],
+    "hosts": [
+      "WS-013"
+    ],
+    "sources": [
+      "auth"
+    ],
+    "timeline": [
+      {
+        "time": "09:05:00",
+        "alert_id": "A002",
+        "rule": "brute_force",
+        "severity": 2,
+        "description": "6 failed logons for max.cruz from WS-013"
+      },
+      {
+        "time": "09:07:00",
+        "alert_id": "A003",
+        "rule": "success_after_failures",
+        "severity": 3,
+        "description": "max.cruz logged on from WS-013 right after a burst of failed logons there"
+      }
+    ],
+    "incident_id": "INC-002",
+    "rank": 2
+  },
+  {
+    "score": 3.0,
+    "priority": "low",
+    "start": "2026-03-03 03:10:00+00:00",
+    "end": "2026-03-03 03:17:52+00:00",
+    "alert_count": 1,
+    "alert_ids": [
+      "A001"
+    ],
+    "rules": [
+      "brute_force"
+    ],
+    "tactics": [
+      "Credential Access"
+    ],
+    "techniques": [
+      "T1110.001"
+    ],
+    "users": [
+      "administrator"
+    ],
+    "hosts": [
+      "198.51.100.23"
+    ],
+    "sources": [
+      "auth"
+    ],
+    "timeline": [
+      {
+        "time": "03:10:00",
+        "alert_id": "A001",
+        "rule": "brute_force",
+        "severity": 3,
+        "description": "60 failed logons for administrator from 198.51.100.23 (external address)"
+      }
+    ],
+    "incident_id": "INC-003",
+    "rank": 3
+  },
+  {
+    "score": 3.0,
+    "priority": "low",
+    "start": "2026-03-03 10:30:40+00:00",
+    "end": "2026-03-03 10:30:40+00:00",
+    "alert_count": 1,
+    "alert_ids": [
+      "A004"
+    ],
+    "rules": [
+      "encoded_powershell"
+    ],
+    "tactics": [
+      "Execution"
+    ],
+    "techniques": [
+      "T1059.001"
+    ],
+    "users": [
+      "ben.bose"
+    ],
+    "hosts": [
+      "APP-01"
+    ],
+    "sources": [
+      "endpoint"
+    ],
+    "timeline": [
+      {
+        "time": "10:30:40",
+        "alert_id": "A004",
+        "rule": "encoded_powershell",
+        "severity": 3,
+        "description": "Encoded PowerShell command run by ben.bose on APP-01"
+      }
+    ],
+    "incident_id": "INC-004",
+    "rank": 4
+  },
+  {
+    "score": 3.0,
+    "priority": "low",
+    "start": "2026-03-03 11:15:00+00:00",
+    "end": "2026-03-03 11:15:00+00:00",
+    "alert_count": 1,
+    "alert_ids": [
+      "A005"
+    ],
+    "rules": [
+      "large_external_upload"
+    ],
+    "tactics": [
+      "Exfiltration"
+    ],
+    "techniques": [
+      "T1048"
+    ],
+    "users": [],
+    "hosts": [
+      "WS-021"
+    ],
+    "sources": [
+      "network"
+    ],
+    "timeline": [
+      {
+        "time": "11:15:00",
+        "alert_id": "A005",
+        "rule": "large_external_upload",
+        "severity": 3,
+        "description": "0.8 GB sent from WS-021 to external address 192.0.2.80"
+      }
+    ],
+    "incident_id": "INC-005",
+    "rank": 5
+  }
+]

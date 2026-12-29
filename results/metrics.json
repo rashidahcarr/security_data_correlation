@@ -1,0 +1,94 @@
+{
+  "events": 2219,
+  "alerts": 14,
+  "malicious_alerts": 10,
+  "benign_alerts": 4,
+  "incidents": 5,
+  "benign_incidents": 3,
+  "highest_benign_rank": 2,
+  "highest_benign_priority": "medium",
+  "attacks": {
+    "account_takeover": {
+      "detected": true,
+      "stages_total": 5,
+      "stages_detected": 5,
+      "stages_missed": [],
+      "attack_alerts": 9,
+      "incidents_spanned": 1,
+      "incident_id": "INC-001",
+      "incident_rank": 1,
+      "incident_priority": "critical",
+      "completeness": 1.0,
+      "purity": 1.0
+    },
+    "external_brute_force": {
+      "detected": true,
+      "stages_total": 1,
+      "stages_detected": 1,
+      "stages_missed": [],
+      "attack_alerts": 1,
+      "incidents_spanned": 1,
+      "incident_id": "INC-003",
+      "incident_rank": 3,
+      "incident_priority": "low",
+      "completeness": 1.0,
+      "purity": 1.0
+    }
+  },
+  "events_by_source": {
+    "network": 1287,
+    "auth": 472,
+    "endpoint": 460
+  },
+  "correlation_window_minutes": 90,
+  "window_sensitivity": [
+    {
+      "window_minutes": 10,
+      "incidents": 8,
+      "attack_incidents_spanned": 4,
+      "completeness": 0.333,
+      "purity": 1.0,
+      "rank": 1
+    },
+    {
+      "window_minutes": 30,
+      "incidents": 5,
+      "attack_incidents_spanned": 1,
+      "completeness": 1.0,
+      "purity": 1.0,
+      "rank": 1
+    },
+    {
+      "window_minutes": 60,
+      "incidents": 5,
+      "attack_incidents_spanned": 1,
+      "completeness": 1.0,
+      "purity": 1.0,
+      "rank": 1
+    },
+    {
+      "window_minutes": 90,
+      "incidents": 5,
+      "attack_incidents_spanned": 1,
+      "completeness": 1.0,
+      "purity": 1.0,
+      "rank": 1
+    },
+    {
+      "window_minutes": 180,
+      "incidents": 5,
+      "attack_incidents_spanned": 1,
+      "completeness": 1.0,
+      "purity": 1.0,
+      "rank": 1
+    },
+    {
+      "window_minutes": 480,
+      "incidents": 4,
+      "attack_incidents_spanned": 1,
+      "completeness": 1.0,
+      "purity": 0.9,
+      "rank": 1
+    }
+  ]
+}

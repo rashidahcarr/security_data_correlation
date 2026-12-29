@@ -1,0 +1,386 @@
+{
+ "auth:384": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:385": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:386": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:387": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:388": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:389": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:390": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:391": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:392": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:393": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:394": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:395": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:396": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:397": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:398": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:399": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:400": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:401": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:402": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:403": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:404": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:405": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:406": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:407": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:408": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:409": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:410": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:411": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:412": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:413": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:414": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:415": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:416": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:417": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:418": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:419": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:420": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:421": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:422": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:423": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:424": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:425": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:426": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:427": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:428": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:429": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:430": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:431": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:432": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:433": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:434": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:435": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:436": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:437": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:438": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:439": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:440": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:441": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:442": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:443": {
+  "attack": "external_brute_force",
+  "stage": "1_brute_force"
+ },
+ "auth:444": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:445": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:446": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:447": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:448": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:449": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:450": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:451": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:452": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:453": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:454": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:455": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:456": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:457": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:458": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:459": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:460": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:461": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:462": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:463": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:464": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:465": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:466": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:467": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:468": {
+  "attack": "account_takeover",
+  "stage": "1_password_spray"
+ },
+ "auth:469": {
+  "attack": "account_takeover",
+  "stage": "2_account_compromise"
+ },
+ "auth:470": {
+  "attack": "account_takeover",
+  "stage": "3_lateral_movement"
+ },
+ "network:C001284": {
+  "attack": "account_takeover",
+  "stage": "3_lateral_movement"
+ },
+ "auth:471": {
+  "attack": "account_takeover",
+  "stage": "3_lateral_movement"
+ },
+ "network:C001285": {
+  "attack": "account_takeover",
+  "stage": "3_lateral_movement"
+ },
+ "auth:472": {
+  "attack": "account_takeover",
+  "stage": "3_lateral_movement"
+ },
+ "network:C001286": {
+  "attack": "account_takeover",
+  "stage": "3_lateral_movement"
+ },
+ "endpoint:458": {
+  "attack": "account_takeover",
+  "stage": "4_execution"
+ },
+ "endpoint:459": {
+  "attack": "account_takeover",
+  "stage": "4_execution"
+ },
+ "endpoint:460": {
+  "attack": "account_takeover",
+  "stage": "4_execution"
+ },
+ "network:C001287": {
+  "attack": "account_takeover",
+  "stage": "5_exfiltration"
+ }
+}
