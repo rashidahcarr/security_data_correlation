@@ -97,7 +97,7 @@ The top incident, as written to `incidents.md`:
 pytest
 ```
 
-Fourteen tests cover name reconciliation, each detection rule's boundary, link chaining, hub exclusion, scoring order, and an end-to-end check that the planted attack becomes the top incident.
+Fifteen tests cover name reconciliation, each detection rule's boundary, a quiet day with no alerts, link chaining, hub exclusion, scoring order, and an end-to-end check that the planted attack becomes the top incident.
 
 ## Limits worth knowing
 
