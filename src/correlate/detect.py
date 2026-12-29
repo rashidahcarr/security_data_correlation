@@ -158,6 +158,9 @@ def run_rules(events: pd.DataFrame, baseline: set[tuple[str, str]]) -> pd.DataFr
         + process_rules(events)
         + large_external_upload(events)
     )
-    table = pd.DataFrame(alerts).sort_values("start", kind="stable").reset_index(drop=True)
+    # Naming the columns keeps a quiet day with no alerts from failing on the sort.
+    columns = ["rule", "severity", "tactic", "technique", "start", "end", "users", "hosts",
+               "sources", "description", "event_ids"]
+    table = pd.DataFrame(alerts, columns=columns).sort_values("start", kind="stable").reset_index(drop=True)
     table.insert(0, "alert_id", [f"A{i + 1:03d}" for i in range(len(table))])
     return table
