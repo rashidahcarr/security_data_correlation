@@ -1,0 +1,55 @@
+[
+  {
+    "incident_title": "Possible account takeover: risky sign-in followed by endpoint execution",
+    "severity": "High",
+    "status": "New",
+    "user": "j.rivera@example-agency.gov",
+    "source_ip": "203.0.113.45",
+    "source_location": "Frankfurt, Hesse, DE",
+    "identity_finding": {
+      "rule": "Entra failure burst then success",
+      "user": "j.rivera@example-agency.gov",
+      "ip": "203.0.113.45",
+      "location": "Frankfurt, Hesse, DE",
+      "failure_count": 6,
+      "success_time": "2026-12-29T14:24:51Z",
+      "risk_level": "high",
+      "mitre": [
+        "T1110",
+        "T1078"
+      ]
+    },
+    "linked_defender_alerts": [
+      {
+        "AccountUpn": "j.rivera@example-agency.gov",
+        "AlertId": "synthetic-alert-0001",
+        "Category": "Execution",
+        "DeviceName": "AGENCY-WS-0142",
+        "Evidence": {
+          "InitiatingProcess": "winword.exe",
+          "ProcessCommandLine": "powershell.exe -EncodedCommand <redacted synthetic payload>"
+        },
+        "MitreTechniques": [
+          "T1059.001"
+        ],
+        "Severity": "Medium",
+        "TimeGenerated": "2026-12-29T15:03:18Z",
+        "Title": "Suspicious encoded PowerShell command line"
+      }
+    ],
+    "mitre_techniques": [
+      "T1059.001",
+      "T1078",
+      "T1110"
+    ],
+    "analyst_summary": "6 failed sign-ins from 203.0.113.45 (Frankfurt, Hesse, DE) were followed by a successful high risk sign-in for j.rivera@example-agency.gov at 2026-12-29T14:24:51Z. Defender raised 1 alert(s) on the user's device within 90 minutes. Treat as possible account takeover pending analyst review.",
+    "recommended_actions": [
+      "Confirm with the user whether the sign-in was theirs",
+      "Revoke refresh tokens and require password reset if unconfirmed",
+      "Isolate the device only after analyst approval",
+      "Hunt for mailbox rules and OAuth grants created after the sign-in"
+    ],
+    "human_decision_point": "No account or device action is automated. An analyst confirms the activity before containment.",
+    "data_note": "Synthetic lab data. No production or client data."
+  }
+]

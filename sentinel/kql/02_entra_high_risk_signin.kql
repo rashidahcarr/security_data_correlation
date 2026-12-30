@@ -1,0 +1,15 @@
+// Rule: Successful Entra ID sign-in at high Identity Protection risk
+// Source: SigninLogs (Microsoft Entra ID connector)
+// MITRE ATT&CK: T1078 Valid Accounts
+// Severity: High. Schedule: every 15 minutes, lookback 1 hour.
+// Note: risk detections themselves come from Entra ID Identity Protection.
+// This rule surfaces the successful sign-ins that risk policy did not block.
+SigninLogs
+| where TimeGenerated > ago(1h)
+| where ResultType == 0
+| where RiskLevelDuringSignIn == "high"
+| project TimeGenerated, UserPrincipalName, IPAddress, Location,
+          AppDisplayName, ClientAppUsed, ConditionalAccessStatus,
+          RiskLevelDuringSignIn, RiskState, RiskDetail
+| extend AlertTitle = "Successful sign-in at high identity risk",
+         Severity = "High"

@@ -1,0 +1,33 @@
+// Rule: Entra ID failure burst followed by a successful sign-in
+// Source: SigninLogs (Microsoft Entra ID connector)
+// MITRE ATT&CK: T1110 Brute Force, T1078 Valid Accounts
+// Severity: High. Schedule: every 15 minutes, lookback 1 hour.
+// Tuning: raise the failure threshold for tenants with noisy legacy clients,
+// and exclude known service accounts through a watchlist join.
+let failureThreshold = 5;
+let failureWindow = 30m;
+let failures =
+    SigninLogs
+    | where TimeGenerated > ago(1h)
+    | where ResultType == 50126  // Invalid username or password
+    | summarize FailureCount = count(),
+                FirstFailure = min(TimeGenerated),
+                LastFailure = max(TimeGenerated)
+        by UserPrincipalName, IPAddress, Location;
+let successes =
+    SigninLogs
+    | where TimeGenerated > ago(1h)
+    | where ResultType == 0
+    | project SuccessTime = TimeGenerated, UserPrincipalName, IPAddress,
+              Location, RiskLevelDuringSignIn, ConditionalAccessStatus,
+              AppDisplayName;
+successes
+| join kind=inner failures on UserPrincipalName, IPAddress
+| where FailureCount >= failureThreshold
+| where SuccessTime > LastFailure
+| where SuccessTime - FirstFailure <= failureWindow
+| project SuccessTime, UserPrincipalName, IPAddress, Location, FailureCount,
+          FirstFailure, RiskLevelDuringSignIn, ConditionalAccessStatus,
+          AppDisplayName
+| extend AlertTitle = "Possible account takeover: failure burst then success",
+         Severity = "High"

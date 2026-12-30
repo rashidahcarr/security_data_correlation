@@ -1,0 +1,18 @@
+// Rule: Encoded PowerShell launched from an Office process
+// Source: DeviceProcessEvents (Microsoft Defender for Endpoint, through the
+// Microsoft 365 Defender connector)
+// MITRE ATT&CK: T1059.001 PowerShell, T1204.002 Malicious File
+// Severity: Medium. Schedule: every 15 minutes, lookback 1 hour.
+// Tuning: allowlist approved administrative tooling by signer and path, and
+// review whether encoded commands are ever legitimate in the environment.
+DeviceProcessEvents
+| where Timestamp > ago(1h)
+| where FileName =~ "powershell.exe"
+| where ProcessCommandLine has_any ("-EncodedCommand", "-enc ", "-e ")
+| where InitiatingProcessFileName in~ ("winword.exe", "excel.exe",
+                                       "outlook.exe", "powerpnt.exe")
+| project Timestamp, DeviceName, AccountUpn, FileName, ProcessCommandLine,
+          InitiatingProcessFileName, InitiatingProcessCommandLine, FolderPath,
+          SHA256
+| extend AlertTitle = "Encoded PowerShell launched from Office process",
+         Severity = "Medium"

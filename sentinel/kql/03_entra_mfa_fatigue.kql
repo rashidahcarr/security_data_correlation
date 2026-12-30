@@ -1,0 +1,21 @@
+// Rule: Repeated MFA failures against one user (MFA fatigue pattern)
+// Source: SigninLogs (Microsoft Entra ID connector)
+// MITRE ATT&CK: T1621 Multi-Factor Authentication Request Generation
+// Severity: Medium, escalate to High if a success follows in the window.
+// Schedule: every 15 minutes, lookback 1 hour.
+let mfaThreshold = 3;
+SigninLogs
+| where TimeGenerated > ago(1h)
+| where ResultType in (50074, 500121)
+    // 50074: strong authentication required. 500121: authentication failed
+    // during strong authentication.
+| summarize MfaFailureCount = count(),
+            FirstFailure = min(TimeGenerated),
+            LastFailure = max(TimeGenerated),
+            SourceIPs = make_set(IPAddress)
+    by UserPrincipalName, bin(TimeGenerated, 15m)
+| where MfaFailureCount >= mfaThreshold
+| project FirstFailure, LastFailure, UserPrincipalName, MfaFailureCount,
+          SourceIPs
+| extend AlertTitle = "Possible MFA fatigue attack",
+         Severity = "Medium"

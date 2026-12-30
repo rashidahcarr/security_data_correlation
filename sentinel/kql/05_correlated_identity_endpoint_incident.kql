@@ -1,0 +1,41 @@
+// Rule: Correlated identity and endpoint incident
+// Sources: SigninLogs joined to AlertInfo and AlertEvidence (Microsoft 365
+// Defender connector)
+// MITRE ATT&CK: T1078 Valid Accounts, T1059.001 PowerShell
+// Severity: High. Schedule: every 30 minutes, lookback 3 hours.
+// Design: a risky successful sign-in and a Defender alert for the same user
+// inside 90 minutes become one incident instead of two medium alerts. Map
+// UserPrincipalName as the account entity and DeviceName as the host entity
+// in the analytic rule so the incident graph connects both.
+let correlationWindow = 90m;
+let riskySignins =
+    SigninLogs
+    | where TimeGenerated > ago(3h)
+    | where ResultType == 0
+    | where RiskLevelDuringSignIn in ("medium", "high")
+    | project SigninTime = TimeGenerated, UserPrincipalName, IPAddress,
+              Location, RiskLevelDuringSignIn;
+let defenderAlerts =
+    AlertInfo
+    | where Timestamp > ago(3h)
+    | join kind=inner (
+        AlertEvidence
+        | where EntityType == "Machine"
+        | project AlertId, DeviceName
+      ) on AlertId
+    | project AlertTime = Timestamp, AlertId, Title, Severity, Category,
+              DeviceName;
+riskySignins
+| join kind=inner (
+    AlertEvidence
+    | where EntityType == "User"
+    | project AlertId, AccountUpn
+  ) on $left.UserPrincipalName == $right.AccountUpn
+| join kind=inner defenderAlerts on AlertId
+| where AlertTime between (SigninTime .. (SigninTime + correlationWindow))
+| project SigninTime, AlertTime, UserPrincipalName, IPAddress, Location,
+          RiskLevelDuringSignIn, DeviceName, Title, Severity, Category,
+          AlertId
+| extend AlertTitle =
+    "Possible account takeover: risky sign-in followed by endpoint alert",
+         IncidentSeverity = "High"
