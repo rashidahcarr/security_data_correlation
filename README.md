@@ -21,6 +21,8 @@ The simulator includes benign activity that looks suspicious, so the pipeline ha
 
 The raw logs carry no labels. Only `data/ground_truth.json` knows which records belong to an attack.
 
+Microsoft Sentinel, Entra ID, and Defender scenarios live in sentinel/, with KQL analytic rules, synthetic SigninLogs and Defender data, and a Python mirror of the correlation logic.
+
 ## How it works
 
 1. **Normalize** (`src/correlate/normalize.py`). The three sources disagree on timestamp format, on how a user is written (`CORP\ana.abbott` or `ana.abbott`), and on whether a machine is a name, a lowercase name, a full domain name, or just an address. Everything is mapped to one schema, with a host inventory used to turn addresses into names.
